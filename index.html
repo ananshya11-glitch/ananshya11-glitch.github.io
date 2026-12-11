@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ananshya | Developer Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #080b14;
+    --card: #111625;
+    --purple: #a78bfa;
+    --blue: #60a5fa;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 9%;
+    background: rgba(8,11,20,0.9);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #20283a;
+}
+
+.logo {
+    font-family: 'Space Grotesk';
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--purple);
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.nav-links a:hover {
+    color: var(--purple);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 25px;
+}
+
+section {
+    padding: 100px 10%;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+    radial-gradient(ellipse at 80% 30%, #31245a44, transparent 45%),
+    radial-gradient(ellipse at 15% 85%, #173a6740, transparent 45%);
+}
+
+.tag {
+    color: var(--purple);
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk';
+    font-size: clamp(48px, 8vw, 90px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.gradient {
+    background: linear-gradient(90deg, #a78bfa, #60a5fa);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero h2 {
+    font-size: 23px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 650px;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 13px 25px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.primary {
+    background: linear-gradient(90deg, #8b5cf6, #3b82f6);
+    color: white;
+}
+
+.secondary {
+    border: 1px solid #475569;
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+}
+
+.stats {
+    display: flex;
+    gap: 55px;
+    margin-top: 65px;
+    flex-wrap: wrap;
+}
+
+.stat h3 {
+    font-size: 30px;
+    color: var(--purple);
+    font-family: 'Space Grotesk';
+}
+
+.stat p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.section-title {
+    font-family: 'Space Grotesk';
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.section-sub {
+    color: var(--muted);
+    margin-bottom: 40px;
+}
+
+.about-text {
+    color: var(--muted);
+    max-width: 850px;
+    font-size: 16px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid #222c40;
+    border-radius: 13px;
+    padding: 27px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--purple);
+}
+
+.card h3 {
+    font-family: 'Space Grotesk';
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.card .date {
+    color: var(--purple);
+    font-size: 12px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skill {
+    background: #171e30;
+    border: 1px solid #303b54;
+    color: #c4b5fd;
+    padding: 10px 18px;
+    border-radius: 7px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.skill:hover {
+    background: #433078;
+}
+
+.project-link {
+    display: inline-block;
+    color: var(--blue);
+    font-size: 13px;
+    margin-top: 17px;
+}
+
+.timeline {
+    border-left: 2px solid #6551a5;
+    padding-left: 28px;
+    max-width: 800px;
+}
+
+.timeline-item {
+    margin-bottom: 35px;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -35px;
+    top: 8px;
+    height: 12px;
+    width: 12px;
+    border-radius: 50%;
+    background: var(--purple);
+}
+
+.timeline-item h3 {
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.timeline-item p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.contact {
+    text-align: center;
+    background: radial-gradient(ellipse at center, #31245a44, transparent 65%);
+}
+
+.contact p {
+    color: var(--muted);
+    margin: 15px auto 30px;
+    max-width: 550px;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #20283a;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .7s;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 800px) {
+    nav {
+        padding: 18px 6%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #101626;
+        flex-direction: column;
+        padding: 25px;
+        gap: 20px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    section {
+        padding: 85px 7%;
+    }
+
+    .stats {
+        gap: 30px;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#home" class="logo">ANANSHYA.</a>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+    <div class="tag">COMPUTER SCIENCE ENGINEERING STUDENT</div>
+
+    <h1>Hi, I'm <span class="gradient">Ananshya.</span></h1>
+
+    <h2>Developer · Researcher · Problem Solver</h2>
+
+    <p>
+        A Computer Science undergraduate at VIT Vellore,
+        passionate about software development, artificial intelligence,
+        machine learning, and building technology that solves real-world problems.
+    </p>
+
+    <div class="buttons">
+        <a href="#projects" class="btn primary">Explore My Work ↗</a>
+        <a href="#contact" class="btn secondary">Get In Touch</a>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <h3>9.16</h3>
+            <p>CGPA / 10</p>
+        </div>
+
+        <div class="stat">
+            <h3>3+</h3>
+            <p>Research Projects</p>
+        </div>
+
+        <div class="stat">
+            <h3>5+</h3>
+            <p>Technical Projects</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+    <div class="reveal">
+        <div class="tag">GET TO KNOW ME</div>
+        <h2 class="section-title">About <span class="gradient">Me</span></h2>
+
+        <p class="about-text">
+            I am a second-year B.Tech Computer Science student at
+            Vellore Institute of Technology (VIT), Vellore, with a
+            CGPA of 9.16/10.
+
+            <br><br>
+
+            My interests span software engineering, distributed systems,
+            machine learning, data analytics, and artificial intelligence.
+
+            <br><br>
+
+            I enjoy exploring complex technical problems, developing
+            practical applications, and investigating ideas through
+            research. I have experience with programming, database
+            systems, web development, ERP implementation, and
+            machine learning workflows.
+
+            <br><br>
+
+            I believe in continuous learning, curiosity, and turning
+            ideas into meaningful technology.
+        </p>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+    <div class="reveal">
+        <div class="tag">MY ACADEMIC JOURNEY</div>
+        <h2 class="section-title">Education</h2>
+
+        <div class="grid">
+            <div class="card">
+                <div class="date">BACHELOR'S DEGREE</div>
+                <h3>Vellore Institute of Technology</h3>
+                <p>B.Tech – Computer Science and Engineering</p>
+                <p>Vellore, India</p>
+                <br>
+                <h3 class="gradient">9.16 / 10 CGPA</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+    <div class="reveal">
+        <div class="tag">WHAT I WORK WITH</div>
+        <h2 class="section-title">Technical <span class="gradient">Skills</span></h2>
+        <p class="section-sub">Technologies and tools I use.</p>
+
+        <div class="card" style="margin-bottom:20px">
+            <h3>Programming Languages</h3>
+            <div class="skills">
+                <span class="skill">Python</span>
+                <span class="skill">C++</span>
+                <span class="skill">C</span>
+                <span class="skill">Java</span>
+                <span class="skill">JavaScript</span>
+                <span class="skill">SQL</span>
+                <span class="skill">R</span>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px">
+            <h3>Web Development</h3>
+            <div class="skills">
+                <span class="skill">React</span>
+                <span class="skill">Node.js</span>
+                <span class="skill">Express</span>
+                <span class="skill">HTML</span>
+                <span class="skill">CSS</span>
+                <span class="skill">REST APIs</span>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px">
+            <h3>Machine Learning & Data</h3>
+            <div class="skills">
+                <span class="skill">Scikit-learn</span>
+                <span class="skill">NumPy</span>
+                <span class="skill">Pandas</span>
+                <span class="skill">Matplotlib</span>
+                <span class="skill">EDA</span>
+                <span class="skill">Statistical Testing</span>
+                <span class="skill">Conformal Prediction</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Tools & Databases</h3>
+            <div class="skills">
+                <span class="skill">Git</span>
+                <span class="skill">GitHub</span>
+                <span class="skill">SQLite</span>
+                <span class="skill">Pytest</span>
+                <span class="skill">VS Code</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+    <div class="reveal">
+        <div class="tag">THINGS I'VE BUILT</div>
+        <h2 class="section-title">Featured <span class="gradient">Projects</span></h2>
+        <p class="section-sub">A selection of my technical work.</p>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="date">PYTHON · SQLITE · PYTEST</div>
+                <h3>FraQC: Fragment-Aware Query Compiler</h3>
+                <p>
+                    Building a compiler for FQL, an SQL-like language
+                    that plans queries across horizontally fragmented
+                    distributed databases using three SQLite sites,
+                    with benchmarked baseline and optimized execution.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="date">DATA ANALYTICS · MACHINE LEARNING</div>
+                <h3>Fraud Detection & Transaction Monitoring</h3>
+                <p>
+                    Built an anomaly and fraud identification workflow
+                    for simulated card transactions, covering
+                    preprocessing, feature analysis, and analytical insights.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="date">C++ · C · ALGORITHMS</div>
+                <h3>Algorithms Portfolio</h3>
+                <p>
+                    Implemented sorting, searching, and graph algorithms
+                    including Bellman-Ford, Floyd-Warshall,
+                    Edmonds-Karp, and Graham Scan, with
+                    time and space complexity analysis.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="date">REACT · NODE.JS · EXPRESS</div>
+                <h3>Web Applications</h3>
+                <p>
+                    Developed full-stack and frontend applications,
+                    including an ELI5 explainer integrated with
+                    the Claude API and an interactive Future Me
+                    Simulator dashboard.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- RESEARCH -->
+
+<section id="research">
+    <div class="reveal">
+        <div class="tag">EXPLORING NEW IDEAS</div>
+        <h2 class="section-title">Research & <span class="gradient">Publications</span></h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="date">MANUSCRIPT · SPIN 2027</div>
+                <h3>Auditing Conformal Failure-Prediction Guarantees</h3>
+                <p>
+                    Co-authored research auditing conformal prediction
+                    coverage guarantees for drive-failure prediction
+                    using Alibaba's production SSD SMART telemetry
+                    in a heterogeneous fleet.
+                    Preparing for conference submission.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="date">RESEARCH MANUSCRIPT</div>
+                <h3>DAISF: Domain-Agnostic Importance Scoring Framework</h3>
+                <p>
+                    Developed a preprocessing framework that scores
+                    token importance without domain-specific tuning
+                    to improve string-matching pipelines across domains.
+                    Refining the method and evaluation.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="date">ONGOING RESEARCH</div>
+                <h3>Risk-Aware Synthetic Sensor Data Augmentation</h3>
+                <p>
+                    Investigating physics-constrained synthetic data
+                    generation for detecting rare and unseen conditions
+                    in hazardous waste detection using resource-constrained
+                    Edge-IoT devices.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+    <div class="reveal">
+        <div class="tag">PROFESSIONAL JOURNEY</div>
+        <h2 class="section-title">Experience</h2>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <div class="date">MAY 2026 – JUNE 2026</div>
+                <h3>ERP Implementation Intern</h3>
+                <p>Aaerosoft Services</p>
+                <br>
+                <p>
+                    Worked with the team implementing Aaerosoft ERP
+                    at Engineer Stores Depot, Delhi Cantt, an Indian
+                    Army logistics and procurement facility.
+
+                    <br><br>
+
+                    Handled data migration into the ERP system
+                    and learned the full ERP implementation lifecycle.
+                    Received an internship completion and recommendation
+                    letter.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+
+<section id="certifications">
+    <div class="reveal">
+        <div class="tag">LEARNING & DEVELOPMENT</div>
+        <h2 class="section-title">Certifications</h2>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Deloitte Data Analytics Virtual Internship</h3>
+                <p>Virtual Internship</p>
+            </div>
+
+            <div class="card">
+                <h3>Autonomous Vehicle Sensors</h3>
+                <p>Listed in my resume under certifications.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+    <div class="reveal">
+
+        <div class="tag">LET'S CONNECT</div>
+
+        <h2 class="section-title">
+            Have an idea? <span class="gradient">Let's talk.</span>
+        </h2>
+
+        <p>
+            I'm always interested in exploring new opportunities,
+            collaborating on interesting projects, and connecting
+            with people passionate about technology.
+        </p>
+
+        <div class="contact-links">
+
+            <a href="mailto:ananshyapandey11@gmail.com"
+               class="btn primary">Email Me ↗</a>
+
+            <a href="https://github.com/ananshya11-glitch"
+               target="_blank" class="btn secondary">GitHub ↗</a>
+
+            <a href="https://www.linkedin.com/in/ananshya-ananshya-20791842"
+               target="_blank" class="btn secondary">LinkedIn ↗</a>
+
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Ananshya. Designed & Built with curiosity.</p>
+    <p>VIT Vellore | Computer Science & Engineering</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("active");
+    });
+});
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+</script>
+
+</body>
+</html>
